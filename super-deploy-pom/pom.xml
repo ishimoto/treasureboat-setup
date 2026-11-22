@@ -7,14 +7,14 @@
 
     <groupId>org.treasureboat</groupId>
 	<artifactId>super-deploy-pom</artifactId>
-	<version>21.0.24</version>
+	<version>21.0.25</version>
 
 	<packaging>pom</packaging>
 
 	<name>TreasureBoat.org Maven Super Deploy POM</name>
 
 	<properties>
-		<tb.lastmodified>2026/11/14</tb.lastmodified>
+		<tb.lastmodified>2026/11/22</tb.lastmodified>
 
 		<tb.showDependencies>false</tb.showDependencies>
 
@@ -73,7 +73,7 @@
 		<tb.lombok>1.18.48</tb.lombok>
 
 		<!-- TB Build Information -->
-		<tb.maven>21.0.24</tb.maven>
+		<tb.maven>21.0.25</tb.maven>
 
 		<!--
 			The TreasureBoat version table. It lives here, in the parent of both super-tb-pom (frameworks) and
@@ -85,6 +85,16 @@
 			This table is deliberately mixed: only the frameworks that actually changed move to
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
+
+			21.0.25: core, inout, sangria, elemental, pro, proy and ultra, with tb-maven-plugin 21.0.25.
+			Source changes: the Sangria property bases moved to org.treasureboat.sangria.components.property (D2WAdvancedComponent
+			-> TBSangriaPropertyComponentBase; sangria, elemental, pro, proy and ultra move together), help pages for the long
+			property components, toOne display follows the related object when the component is reused; CSS url() rewrites use
+			file: for a plain path (workspace frameworks, PR #165); Jasper report task sorts through a relationship in memory;
+			tb-pro-ai record sources (record:<scheme>/<key>), stable corpus names in deploys; ultra: Data Visualization AI
+			connection (AI Index per item/report, corpora, citations, policy tb-ultra-data-visualization.show.ai, model renamed
+			tb_ultra_data_visualization_model), survey crash fixes, clone, survey:// links, faq null manual id.
+			Dependencies: org.json 20260814 (CVE-2026-59171, core). tb-maven-plugin: the .api stays inside the .wo.
 
 			21.0.24: core, db, features, sangria, pro, proy and ultra, with tb-maven-plugin 21.0.24 (numbered with the release).
 			Source changes: shared editing contexts back, opt-in and off by default, with EO graph serialization repaired
@@ -162,13 +172,13 @@
 			its own - and a mixed table is fine when the whole set is reviewed together, as here.
 		-->
 		<tb.fw.content>21.0.14</tb.fw.content>
-		<tb.fw.core>21.0.24</tb.fw.core>
+		<tb.fw.core>21.0.25</tb.fw.core>
 		<tb.fw.db>21.0.24</tb.fw.db>
-		<tb.fw.inout>21.0.23</tb.fw.inout>
+		<tb.fw.inout>21.0.25</tb.fw.inout>
 		<tb.fw.archive>21.0.23</tb.fw.archive>
 		<tb.fw.features>21.0.24</tb.fw.features>
 		<tb.fw.extra>21.0.23</tb.fw.extra>
-		<tb.fw.sangria>21.0.24</tb.fw.sangria>
+		<tb.fw.sangria>21.0.25</tb.fw.sangria>
 		<!-- opensearch+elemental promoted above pro/prox: elemental depends on opensearch-main, and
 		     pro/prox have no dep on elemental — so prox's de-fork elemental variant is buildable at prox-time -->
 		<tb.fw.opensearch>21.0.14</tb.fw.opensearch>
@@ -176,14 +186,14 @@
 		     tb-elemental-mini-base-model:V (cms's elemental profile pins basemodel.version to the pro version).
 		     So bump elemental in lockstep with pro, and release the elemental base (mini-base-model + utilities)
 		     at that V BEFORE the tb-pro/tb-prox -Pelemental deploy. tb.fw.prox floats (it rides tb.fw.pro). -->
-		<tb.fw.elemental>21.0.23</tb.fw.elemental><!-- Temporary -->
+		<tb.fw.elemental>21.0.25</tb.fw.elemental><!-- Temporary -->
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-pro-cms,tb-pro-notification-center,tb-pro-feed -->
-		<tb.fw.pro>21.0.24</tb.fw.pro>
+		<tb.fw.pro>21.0.25</tb.fw.pro>
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-prox-skin-gumby,tb-prox-skin-bootstrap -->
 		<tb.fw.prox>21.0.15</tb.fw.prox>
-		<tb.fw.proy>21.0.24</tb.fw.proy>
+		<tb.fw.proy>21.0.25</tb.fw.proy>
 		<tb.fw.elastic>21.0.14</tb.fw.elastic>
-		<tb.fw.ultra>21.0.24</tb.fw.ultra>
+		<tb.fw.ultra>21.0.25</tb.fw.ultra>
 
 		<!-- Core Utilities (override/extend from parent) -->
 		<tb.logback>1.6.7</tb.logback>
