@@ -7,14 +7,14 @@
 
     <groupId>org.treasureboat</groupId>
 	<artifactId>super-deploy-pom</artifactId>
-	<version>21.0.25</version>
+	<version>21.0.26</version>
 
 	<packaging>pom</packaging>
 
 	<name>TreasureBoat.org Maven Super Deploy POM</name>
 
 	<properties>
-		<tb.lastmodified>2026/11/22</tb.lastmodified>
+		<tb.lastmodified>2026/11/23</tb.lastmodified>
 
 		<tb.showDependencies>false</tb.showDependencies>
 
@@ -73,7 +73,7 @@
 		<tb.lombok>1.18.48</tb.lombok>
 
 		<!-- TB Build Information -->
-		<tb.maven>21.0.25</tb.maven>
+		<tb.maven>21.0.26</tb.maven>
 
 		<!--
 			The TreasureBoat version table. It lives here, in the parent of both super-tb-pom (frameworks) and
@@ -85,6 +85,13 @@
 			This table is deliberately mixed: only the frameworks that actually changed move to
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
+
+			21.0.26: core and db, with tb-maven-plugin 21.0.26.
+			Source changes: FrontBase migrations pass their channel (PR #167) and drop a NOT NULL constraint by the name it
+			really has (db); markdown readable on dark cards (PR #168); Keen's Poppins served from tb-core-skin-keen, never
+			Google Fonts (PR #169); an unreadable browser version is unknown, not an exception (PR #170); duplicate class-name
+			check at bundle load through a hash set (PR #166). tb-maven-plugin: tb:mac-app-build (an MEB as a signed,
+			double-clickable macOS menu-bar app with Java bundled, optional notarizing), tb.mac.icon also takes a square PNG.
 
 			21.0.25: core, inout, sangria, elemental, pro, proy and ultra, with tb-maven-plugin 21.0.25.
 			Source changes: the Sangria property bases moved to org.treasureboat.sangria.components.property (D2WAdvancedComponent
@@ -172,8 +179,8 @@
 			its own - and a mixed table is fine when the whole set is reviewed together, as here.
 		-->
 		<tb.fw.content>21.0.14</tb.fw.content>
-		<tb.fw.core>21.0.25</tb.fw.core>
-		<tb.fw.db>21.0.24</tb.fw.db>
+		<tb.fw.core>21.0.26</tb.fw.core>
+		<tb.fw.db>21.0.26</tb.fw.db>
 		<tb.fw.inout>21.0.25</tb.fw.inout>
 		<tb.fw.archive>21.0.23</tb.fw.archive>
 		<tb.fw.features>21.0.24</tb.fw.features>
