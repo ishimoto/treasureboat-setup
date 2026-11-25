@@ -1839,24 +1839,25 @@
 
 			<!-- https://mvnrepository.com/artifact/com.rabbitmq/amqp-client
 
-			     PINNED AT 4.x ON PURPOSE - do not take the 5.x bump without doing the work first.
-			     amqp-client 5.0 removed QueueingConsumer, and tb-pro-notification-center's
-			     TBNC_ReceiveMessageFromRabbitMQ is built on it (3 uses). Verified rather than
-			     assumed: the class is in the 4.12.0 jar and absent from 5.18.0, so the bump is a
-			     compile error, not a deprecation warning.
+			     5.x since 21.0.27 (2026-11). 4.12.0 carried 11 Dependabot alerts (4 high: frame
+			     parser recursion and oversized strings, JSON-RPC Class.forName, an OOM), and a
+			     pen test flags the old jar whether or not the code runs.
 
-			     The RabbitMQ path is also not in use at the moment, so there is nothing to gain
-			     from moving it today and a rewrite to buy: 5.x means reworking that receiver onto
-			     DefaultConsumer / basicConsume with a delivery callback, a behaviour change in a
-			     path that has already had a message-claiming bug once. Do it when the feature is
-			     picked up again, and test it then.
+			     tb-pro-notification-center's receiver no longer uses QueueingConsumer (removed in
+			     5.0): TBNC_ReceiveMessageFromRabbitMQ polls with basicGet, the same call in 4.x and
+			     5.x (pro 9f89e54). Every RabbitMQ class in that framework compiles against 5.37.1.
 
-			     Dependabot has proposed this bump before (setup#3, July 2026); it was declined for
-			     this reason, not overlooked. -->
+			     NOT YET TESTED AGAINST A BROKER - no application uses RabbitMQ at the moment. Before
+			     one does, run send and receive against a real RabbitMQ. 5.x changes defaults:
+			     automatic connection recovery is on, and the receive path once had a message-claiming
+			     bug, so check that a message is taken exactly once.
+
+			     5.37.1 rather than 5.38.0: past every vulnerable range, and released 2026-11-06,
+			     so it had time to settle. 5.36.1, which Dependabot names, was never published. -->
 			<dependency>
 				<groupId>com.rabbitmq</groupId>
 				<artifactId>amqp-client</artifactId>
-				<version>4.12.0</version>
+				<version>5.37.1</version>
 			</dependency>
 
 			<!-- https://mvnrepository.com/artifact/javax.xml/jaxrpc-api -->
