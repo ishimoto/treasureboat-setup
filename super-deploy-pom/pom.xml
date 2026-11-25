@@ -203,8 +203,8 @@
 		<tb.fw.ultra>21.0.25</tb.fw.ultra>
 
 		<!-- Core Utilities (override/extend from parent) -->
-		<tb.logback>1.6.7</tb.logback>
-		<tb.slf4j-api>2.0.18</tb.slf4j-api>
+		<tb.logback>1.6.8</tb.logback>
+		<tb.slf4j-api>2.0.20</tb.slf4j-api>
 
 		<com.rollbar.version>2.3.1</com.rollbar.version>
 		<com.fasterxml.jackson.version>2.22.4</com.fasterxml.jackson.version>
@@ -1408,7 +1408,7 @@
 			<dependency>
 			    <groupId>com.googlecode.libphonenumber</groupId>
 			    <artifactId>libphonenumber</artifactId>
-			    <version>9.0.43</version>
+			    <version>9.0.44</version>
 			</dependency>
 
 			<!-- https://mvnrepository.com/artifact/net.sourceforge.cardme/cardme -->
@@ -1476,7 +1476,7 @@
 			<dependency>
 				<groupId>org.postgresql</groupId>
 				<artifactId>postgresql</artifactId>
-				<version>42.7.14</version>
+				<version>42.7.15</version>
 			</dependency>
 
 			<!-- https://mvnrepository.com/artifact/net.postgis/postgis-jdbc -->
