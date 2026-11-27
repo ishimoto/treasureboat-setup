@@ -86,6 +86,33 @@
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
 
+			21.0.27: core, features, sangria, elastic, ultra and opensearch, with tb-maven-plugin 21.0.27.
+			Source changes: EOMigration keys no longer change with the build - an application's own XMLs are keyed 'app' in
+			every build (MEB, macOS app) and adopt the version stored under an old bundle name; only an exact application
+			name in the bundle part becomes 'app' (before, it was replaced anywhere: app Jackie keyed JackieFramework's
+			0501_JackiePolicies.xml as 0501_appPolicies.xml:...:appFramework), and a renamed framework adopts its history
+			through its artifact.alias - keep the old name there when renaming (core). Models are migrated after the models
+			they reference, so an empty database no longer migrates a model ahead of its relationships (core). Markdown: '_'
+			and '__' emphasise only at word edges, so file names like Fort_Nelson_v4.pdf and snake_case stay as typed;
+			'*' works anywhere as before (core). A deployed
+			application keeps its license after the token's exp (PR #171); an MEB's app.woa/Contents on the class path is
+			not an error (PR #172). A Quartz job whose class no longer exists can be deleted (features). Deleting from a
+			plain list page no longer throws a ClassCastException in a relationship page or type-ahead open in the same
+			request (sangria). survey: Clone has its own policy, survey.clone, instead of "D" (ultra). TBSearch
+			(org.treasureboat.search): a neutral search API - bool, term, terms, range, geo sort, request - so applications
+			stop naming the client's query types before the move to OpenSearch; TBElastic.builder() is unchanged, and its
+			javadoc is generated again (it was empty since the client jar broke the module path) (opensearch).
+			tb-elastic takes the neutral names: package org.treasureboat.search, every TBElastic* class is TBSearch* (TBElastic
+			itself merged into TBSearch, with the same neutral API), the client-typed TBSearch.NO_CLIENT_QUERY/NO_CLIENT_SORT;
+			framework name and policy keys unchanged; properties are read as org.treasureboat.TBSearch.* (TBFPropertiesConstants
+			TBSearch_*, core), the old org.treasureboat.TBElastic.* names still work with a warning; the Quartz job rows move
+			to the new classes by migration; a launch with both tb-elastic and tb-opensearch stops with a clear message
+			(elastic). Data visualization uses the new names (ultra; needs elastic 21.0.27).
+			Dependencies: amqp-client 4.12.0 -> 5.37.1 (11 Dependabot alerts; no code change, not yet run against a
+			broker), postgresql 42.7.15 (security: driver-side SQL parsing, the yen sign without
+			standard_conforming_strings), logback 1.6.8, slf4j 2.0.20, libphonenumber 9.0.44.
+			tb-maven-plugin: mac-app-build names the exact Java that ships and warns when it is more than six months old.
+
 			21.0.26: core and db, with tb-maven-plugin 21.0.26.
 			Source changes: FrontBase migrations pass their channel (PR #167) and drop a NOT NULL constraint by the name it
 			really has (db); markdown readable on dark cards (PR #168); Keen's Poppins served from tb-core-skin-keen, never
