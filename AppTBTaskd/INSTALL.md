@@ -67,7 +67,18 @@ symlink (`sudo -u appserver ln -sfn <new>.woa AppTBTaskd.woa`), then `sudo syste
 
 ## 4. Install the systemd unit
 
-Write the unit (canonical MEB unit — launches `run.sh`; uncomment `JAVA_OPTS` for heap):
+Write the unit (canonical MEB unit — launches `run.sh`). Replace **`HOST_IP`** with the
+address the Monitor reaches this host on — the **private/VPC IP** when the Monitor is in the
+same VPC, otherwise the public IP. Add the host in the Monitor under that same address.
+
+> ⚠️ **`-h` is required.** Without it the taskd binds to the address the hostname resolves to;
+> on Ubuntu (cloud-init) that is `127.0.1.1` from `/etc/hosts`, and the taskd crash-loops at boot
+> with `SocketException: No network interface with address 127.0.1.1`. **`-h 0.0.0.0` also
+> crashes** (the multicast setup rejects the wildcard) — always pass the box's real IP.
+
+Do **not** set `JAVA_OPTS` here: the taskd spawns app instances as child processes and they
+inherit its environment (a MEB app's `run.sh` would pick up the `-Xmx`). The taskd is small,
+the default heap is fine; app heap comes from the Monitor's instance arguments.
 
 ```bash
 sudo tee /etc/systemd/system/tbtaskd.service > /dev/null <<'UNIT'
@@ -84,8 +95,7 @@ WorkingDirectory=/opt/TreasureBoat/Applications
 # taskd spawns app instances into its own cgroup; without this, stopping/upgrading
 # the taskd would kill every app it launched. KillMode=process stops only the daemon.
 KillMode=process
-#Environment=JAVA_OPTS=-Xmx512m
-ExecStart=/opt/TreasureBoat/Applications/AppTBTaskd.woa/run.sh -n tbtaskd -p 1085 -newPath -url
+ExecStart=/opt/TreasureBoat/Applications/AppTBTaskd.woa/run.sh -n tbtaskd -p 1085 -newPath -url -h HOST_IP
 StandardOutput=append:/opt/TreasureBoat/Logs/tbtaskd.log
 StandardError=append:/opt/TreasureBoat/Logs/tbtaskd.log
 Restart=on-failure
@@ -116,7 +126,7 @@ Port 1085 must be reachable **from the TBMonitor host only** (never public).
 ## 6. Verify
 
 ```bash
-curl -s http://localhost:1085/ | head        # returns the site-config plist
+curl -s http://HOST_IP:1085/ | head          # returns the site-config plist (bound to HOST_IP, not localhost)
 ```
 Then add this host in TBMonitor (by IP/hostname) — it should show **Available: YES**.
 
