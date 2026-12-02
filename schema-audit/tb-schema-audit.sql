@@ -461,7 +461,7 @@ WITH expected_tables(tbl, models) AS (VALUES
   ('tb_bm_Testing','aVarchar255','basemodel'),
   ('tb_bm_Testing','aVarchar50','basemodel'),
   ('tb_bm_Testing','aVarcharLarge','basemodel'),
-  ('tb_bm_Testing','aYyyymm','basemodel'),
+  ('tb_bm_Testing','aYearMonth','basemodel'),
   ('tb_bm_Testing','aZonedDateTime','basemodel'),
   ('tb_bm_Testing','created','basemodel'),
   ('tb_bm_Testing','deleted','basemodel'),
