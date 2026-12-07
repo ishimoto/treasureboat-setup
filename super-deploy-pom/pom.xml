@@ -7,14 +7,14 @@
 
     <groupId>org.treasureboat</groupId>
 	<artifactId>super-deploy-pom</artifactId>
-	<version>21.0.27</version>
+	<version>21.0.28</version>
 
 	<packaging>pom</packaging>
 
 	<name>TreasureBoat.org Maven Super Deploy POM</name>
 
 	<properties>
-		<tb.lastmodified>2026/11/23</tb.lastmodified>
+		<tb.lastmodified>2026/12/07</tb.lastmodified>
 
 		<tb.showDependencies>false</tb.showDependencies>
 
@@ -85,6 +85,25 @@
 			This table is deliberately mixed: only the frameworks that actually changed move to
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
+
+			21.0.28: core, db, features, sangria, elemental, pro, prox, proy, elastic and ultra (tb-maven-plugin stays 21.0.27).
+			Security: the QR image action (TBBarcodeDirectAction/qr) draws only data the server encrypted - TBFQRCode.imageUrl
+			(core) - so nobody can have an application's domain serve a QR code for their own link (penetration test 2026-11,
+			CWE-601), and a 2FA secret or login token is no longer readable in the URL; plain data draws "Not Found", and
+			TBFConstants.QR / QR_AUTO are deprecated - an application that builds the URL itself must switch (prox; needs core
+			21.0.28). Login after a stale /wo/ URL in a fresh browser: the login page's CSRF token is no longer bound to the
+			session being ended, so the login is no longer refused (core). TBFLocalTime and the localTimeExtended prototype:
+			extended hours 24:00-47:59 (core, db, sangria). TBTinyEditor without CDN and jQuery; markdown HTML cleaned with
+			jsoup; TBEditor names the field in InvalidValueException (core). Sangria: Keen EditList page (task edit, subTask
+			list - the rows of a list edited together; under Keen it was drawn as an Inspect page and failed), Text and Dates
+			property components cleaned up with test pages (sangria). Notification Center: push (APN) has its own send and
+			retry jobs, every minute and enabled, so mail never holds up a push; Live Activity pushes; RabbitMQ fixes (pro).
+			S2M dates and number fields: one wire form per type code (proy). TBPerson stores a typed password with the P:
+			prefix; TBTesting aYearMonth, aCode, aMarkup (features, migrations 35/36). tb-elastic's 0110 creates the Quartz
+			jobs with the TBSearch class names (elastic). ultra: model and policy names in line with the artifact names
+			(address, businesscard, social-enterprise-inventory, tickets, voting, project-activity), project-activity review
+			fixes (stored XSS in the activity title, "done by" overwritten on every save), businesscard, tickets and voting fixes.
+			elemental has no source change: it is released at the pro number for the -elemental variants.
 
 			21.0.27: core, features, sangria, elastic, ultra and opensearch, with tb-maven-plugin 21.0.27.
 			Source changes: EOMigration keys no longer change with the build - an application's own XMLs are keyed 'app' in
@@ -206,13 +225,13 @@
 			its own - and a mixed table is fine when the whole set is reviewed together, as here.
 		-->
 		<tb.fw.content>21.0.14</tb.fw.content>
-		<tb.fw.core>21.0.27</tb.fw.core>
-		<tb.fw.db>21.0.26</tb.fw.db>
+		<tb.fw.core>21.0.28</tb.fw.core>
+		<tb.fw.db>21.0.28</tb.fw.db>
 		<tb.fw.inout>21.0.25</tb.fw.inout>
 		<tb.fw.archive>21.0.23</tb.fw.archive>
-		<tb.fw.features>21.0.27</tb.fw.features>
+		<tb.fw.features>21.0.28</tb.fw.features>
 		<tb.fw.extra>21.0.23</tb.fw.extra>
-		<tb.fw.sangria>21.0.27</tb.fw.sangria>
+		<tb.fw.sangria>21.0.28</tb.fw.sangria>
 		<!-- opensearch+elemental promoted above pro/prox: elemental depends on opensearch-main, and
 		     pro/prox have no dep on elemental — so prox's de-fork elemental variant is buildable at prox-time -->
 		<tb.fw.opensearch>21.0.27</tb.fw.opensearch>
@@ -220,14 +239,14 @@
 		     tb-elemental-mini-base-model:V (cms's elemental profile pins basemodel.version to the pro version).
 		     So bump elemental in lockstep with pro, and release the elemental base (mini-base-model + utilities)
 		     at that V BEFORE the tb-pro/tb-prox -Pelemental deploy. tb.fw.prox floats (it rides tb.fw.pro). -->
-		<tb.fw.elemental>21.0.25</tb.fw.elemental><!-- Temporary -->
+		<tb.fw.elemental>21.0.28</tb.fw.elemental><!-- Temporary -->
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-pro-cms,tb-pro-notification-center,tb-pro-feed -->
-		<tb.fw.pro>21.0.25</tb.fw.pro>
+		<tb.fw.pro>21.0.28</tb.fw.pro>
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-prox-skin-gumby,tb-prox-skin-bootstrap -->
-		<tb.fw.prox>21.0.15</tb.fw.prox>
-		<tb.fw.proy>21.0.25</tb.fw.proy>
-		<tb.fw.elastic>21.0.27</tb.fw.elastic>
-		<tb.fw.ultra>21.0.27</tb.fw.ultra>
+		<tb.fw.prox>21.0.28</tb.fw.prox>
+		<tb.fw.proy>21.0.28</tb.fw.proy>
+		<tb.fw.elastic>21.0.28</tb.fw.elastic>
+		<tb.fw.ultra>21.0.28</tb.fw.ultra>
 
 		<!-- Core Utilities (override/extend from parent) -->
 		<tb.logback>1.6.8</tb.logback>
