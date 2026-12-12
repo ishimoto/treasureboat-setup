@@ -7,14 +7,14 @@
 
     <groupId>org.treasureboat</groupId>
 	<artifactId>super-deploy-pom</artifactId>
-	<version>21.0.28</version>
+	<version>21.0.29</version>
 
 	<packaging>pom</packaging>
 
 	<name>TreasureBoat.org Maven Super Deploy POM</name>
 
 	<properties>
-		<tb.lastmodified>2026/12/07</tb.lastmodified>
+		<tb.lastmodified>2026/12/12</tb.lastmodified>
 
 		<tb.showDependencies>false</tb.showDependencies>
 
@@ -85,6 +85,24 @@
 			This table is deliberately mixed: only the frameworks that actually changed move to
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
+
+			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
+			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
+			list of origins (ERXRest.accessControlAllowOrigin) and then answers Vary: Origin (core, features); unsafe application
+			names in request URLs are refused; the JWT carries the SHA-256 of the API key, not the key (core). Keen console:
+			TBKeenServerBanner - set org.treasureboat.serverLabel (e.g. "Development server") and every console, login and
+			password-reset page shows it in an amber bar and in the tab title, unset shows nothing (core, sangria);
+			TBKeenEmptyState for lists on custom pages (core); the tab title of a custom page comes from Pages.<customPageName>
+			instead of "*all*", and without org.treasureboat.foundation.domain.use no domain name is shown in the title or the
+			header (sangria, pro); an optional EntityPlural.<Entity> key gives a top-level list the title "All reports"
+			instead of "List Report" (core, sangria). TBWWorkerThread: a client that closes the connection while the
+			response is sent is a debug line, not an error (core). TBRadioButtonMatrix `required` binding (core). Sangria
+			rule files: # means the entity only in a rule's lhs; Edit booleanCheckbox id for propertyDependencies (sangria).
+			Notification retry jobs grant update on every pool entity (pro). fetchEOs returns an empty list for no hits or a
+			failed search (opensearch). Mini base model: TBMobileDevice and an automatic TBMiniBaseModel27 migration
+			(elemental). ultra: new tb-ultra-lake-web (the public lake website with DV reports and dv:// links);
+			tb-ultra-review and tb-ultra-survey reworked (rules with unit tests, policies named after the artifacts,
+			developer pages, bug-hunt fixes).
 
 			21.0.28: core, db, features, sangria, elemental, pro, prox, proy, elastic and ultra (tb-maven-plugin stays 21.0.27).
 			Security: the QR image action (TBBarcodeDirectAction/qr) draws only data the server encrypted - TBFQRCode.imageUrl
@@ -225,28 +243,28 @@
 			its own - and a mixed table is fine when the whole set is reviewed together, as here.
 		-->
 		<tb.fw.content>21.0.14</tb.fw.content>
-		<tb.fw.core>21.0.28</tb.fw.core>
+		<tb.fw.core>21.0.29</tb.fw.core>
 		<tb.fw.db>21.0.28</tb.fw.db>
 		<tb.fw.inout>21.0.25</tb.fw.inout>
 		<tb.fw.archive>21.0.23</tb.fw.archive>
-		<tb.fw.features>21.0.28</tb.fw.features>
+		<tb.fw.features>21.0.29</tb.fw.features>
 		<tb.fw.extra>21.0.23</tb.fw.extra>
-		<tb.fw.sangria>21.0.28</tb.fw.sangria>
+		<tb.fw.sangria>21.0.29</tb.fw.sangria>
 		<!-- opensearch+elemental promoted above pro/prox: elemental depends on opensearch-main, and
 		     pro/prox have no dep on elemental — so prox's de-fork elemental variant is buildable at prox-time -->
-		<tb.fw.opensearch>21.0.27</tb.fw.opensearch>
+		<tb.fw.opensearch>21.0.29</tb.fw.opensearch>
 		<!-- MUST equal tb.fw.pro whenever you cut a -Pelemental variant: tb-pro-cms:V-elemental hard-requires
 		     tb-elemental-mini-base-model:V (cms's elemental profile pins basemodel.version to the pro version).
 		     So bump elemental in lockstep with pro, and release the elemental base (mini-base-model + utilities)
 		     at that V BEFORE the tb-pro/tb-prox -Pelemental deploy. tb.fw.prox floats (it rides tb.fw.pro). -->
-		<tb.fw.elemental>21.0.28</tb.fw.elemental><!-- Temporary -->
+		<tb.fw.elemental>21.0.29</tb.fw.elemental><!-- Temporary -->
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-pro-cms,tb-pro-notification-center,tb-pro-feed -->
-		<tb.fw.pro>21.0.28</tb.fw.pro>
+		<tb.fw.pro>21.0.29</tb.fw.pro>
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-prox-skin-gumby,tb-prox-skin-bootstrap -->
 		<tb.fw.prox>21.0.28</tb.fw.prox>
 		<tb.fw.proy>21.0.28</tb.fw.proy>
 		<tb.fw.elastic>21.0.28</tb.fw.elastic>
-		<tb.fw.ultra>21.0.28</tb.fw.ultra>
+		<tb.fw.ultra>21.0.29</tb.fw.ultra>
 
 		<!-- Core Utilities (override/extend from parent) -->
 		<tb.logback>1.6.8</tb.logback>
@@ -2482,6 +2500,11 @@
 			<dependency>
 				<groupId>org.treasureboat</groupId>
 				<artifactId>tb-ultra-lake</artifactId>
+				<version>${tb.fw.ultra}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.treasureboat</groupId>
+				<artifactId>tb-ultra-lake-web</artifactId>
 				<version>${tb.fw.ultra}</version>
 			</dependency>
 			<dependency>
