@@ -102,6 +102,9 @@
 			for bare IPs; it no longer does, and the BouncyCastle key cache is safe when many requests encrypt at once
 			(core). HTTP/1.1 framing hardened in the built-in server (TBWHttpIO): Content-Length and chunked
 			bodies are read and written exactly, and a 304 carries no body or Content-Length (core, PR #177 by plotters).
+			Localizer prefix (TBWLocalizer.prefixCheck, e.g. Concierge): a prefixed key already looked up and not found
+			now falls back to the plain key instead of giving no text, so the prefixed copies of keys added as a workaround
+			are no longer needed (core, PR #178).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
