@@ -100,7 +100,8 @@
 			the database within 10 s; EOEditingContextDefaultFetchTimestampLag (ms) still sets it (core). On a network
 			without internet (intranet) the first login page waited ~60 s: the local-host list made reverse DNS lookups
 			for bare IPs; it no longer does, and the BouncyCastle key cache is safe when many requests encrypt at once
-			(core).
+			(core). HTTP/1.1 framing hardened in the built-in server (TBWHttpIO): Content-Length and chunked
+			bodies are read and written exactly, and a 304 carries no body or Content-Length (core, PR #177 by plotters).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
