@@ -86,6 +86,21 @@
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
 
+			21.0.30 (IN PROGRESS - entries collected as they land; complete the framework list at release):
+			Logging, behaviour change for every deployed app: an app that is not started from the IDE (-Ddev / gradle
+			flag) and whose logback.xml writes no file now writes a rolling file <app>-<port>.log (a new file each day and
+			at 100 MB, compressed .gz, 30 days and at most 3 GB kept), and its console shows WARN and above only - the
+			console lands in one file (TBMonitor output path, mac .app launcher log) that never rolls. The file goes next
+			to the output path, else ~/Library/Logs/<app> (macOS) or ~/logs/<app>; one line at boot says where.
+			Properties: org.treasureboat.logback.folder, org.treasureboat.logback.consoleLevel, and
+			org.treasureboat.logback.defaults=false for the old behaviour. includedLogback.xml: TBASYNC wraps
+			TBSizeRolling (it pointed at a missing FILE appender) (core). Behaviour change: the EOEditingContext fetch
+			timestamp lag default is 10 seconds instead of WebObjects' one hour, so a list shows rows changed directly in
+			the database within 10 s; EOEditingContextDefaultFetchTimestampLag (ms) still sets it (core). On a network
+			without internet (intranet) the first login page waited ~60 s: the local-host list made reverse DNS lookups
+			for bare IPs; it no longer does, and the BouncyCastle key cache is safe when many requests encrypt at once
+			(core).
+
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
 			list of origins (ERXRest.accessControlAllowOrigin) and then answers Vary: Origin (core, features); unsafe application
