@@ -111,6 +111,8 @@
 			(they read <redacted>); a failed person INSERT had sent a plain temporary password to Rollbar (core). After a
 			login, a return address without /<app>.woa (e.g. /TB/<app>/wa/standard on an instance run directly) is kept as it
 			is instead of being cut to /wa/standard (core).
+			Attachment upload: a second upload on the same page no longer processes the previous file again (it logged
+			"Failed to process image ... No such file", or would have attached the old file twice) (features).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
