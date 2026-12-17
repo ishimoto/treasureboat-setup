@@ -107,6 +107,10 @@
 			are no longer needed (core, PR #178).
 			Resources (/wr) answer in the request's HTTP version: they were sent as HTTP/1.0, which closed the
 			connection after every script, stylesheet, font and image of a page; now one connection is reused (core).
+			Security: a failed SQL statement no longer shows passwords, secrets or tokens in its log line or exception message
+			(they read <redacted>); a failed person INSERT had sent a plain temporary password to Rollbar (core). After a
+			login, a return address without /<app>.woa (e.g. /TB/<app>/wa/standard on an instance run directly) is kept as it
+			is instead of being cut to /wa/standard (core).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
