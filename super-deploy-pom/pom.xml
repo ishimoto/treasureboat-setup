@@ -113,6 +113,9 @@
 			is instead of being cut to /wa/standard (core).
 			Attachment upload: a second upload on the same page no longer processes the previous file again (it logged
 			"Failed to process image ... No such file", or would have attached the old file twice) (features).
+			Archive fade-out starts with tb-archive-coolcomponents: the 8 components no main application uses are deprecated for
+			removal (DateTimePullDown, GoogleMap, GoogleMapMarker, GoogleAnalytics, Rating, SegmentedSlider, ErrorDictionaryPanel,
+			AjaxSortOrder); plan and inventory in tb-archive-coolcomponents/FADE-OUT.md (archive).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
