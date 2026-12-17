@@ -119,6 +119,9 @@
 			The same for tb-archive-jquery (15 components) and tb-archive-ajax (23 components): unused components deprecated for
 			removal; each framework has a FADE-OUT.md with where its components are used and, for ajax, the tb-core-ajax
 			replacement (archive).
+			Security, behaviour change: S2M v1 and v2 are removed from tb-proy-server-mobile (/s2m/v1 and /s2m/v2 named the
+			caller only by pid/tbid and their List read any entity). Every client is on v3; the old TBConnect and the old
+			TreasureBoat TV app were the last v1/v2 clients (proy).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
