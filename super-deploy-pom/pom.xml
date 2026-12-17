@@ -105,6 +105,8 @@
 			Localizer prefix (TBWLocalizer.prefixCheck, e.g. Concierge): a prefixed key already looked up and not found
 			now falls back to the plain key instead of giving no text, so the prefixed copies of keys added as a workaround
 			are no longer needed (core, PR #178).
+			Resources (/wr) answer in the request's HTTP version: they were sent as HTTP/1.0, which closed the
+			connection after every script, stylesheet, font and image of a page; now one connection is reused (core).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
