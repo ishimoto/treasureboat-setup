@@ -7,14 +7,14 @@
 
     <groupId>org.treasureboat</groupId>
 	<artifactId>super-deploy-pom</artifactId>
-	<version>21.0.29</version>
+	<version>21.0.30</version>
 
 	<packaging>pom</packaging>
 
 	<name>TreasureBoat.org Maven Super Deploy POM</name>
 
 	<properties>
-		<tb.lastmodified>2026/12/12</tb.lastmodified>
+		<tb.lastmodified>2026/12/18</tb.lastmodified>
 
 		<tb.showDependencies>false</tb.showDependencies>
 
@@ -86,7 +86,7 @@
 			the new release, the rest keep the number they were last released under. Releasing an
 			identical artifact under a new number says something changed when nothing did.
 
-			21.0.30 (IN PROGRESS - entries collected as they land; complete the framework list at release):
+			21.0.30: core, archive, features, sangria, opensearch, elemental, pro, proy and ultra (tb-maven-plugin stays 21.0.27).
 			Logging, behaviour change for every deployed app: an app that is not started from the IDE (-Ddev / gradle
 			flag) and whose logback.xml writes no file now writes a rolling file <app>-<port>.log (a new file each day and
 			at 100 MB, compressed .gz, 30 days and at most 3 GB kept), and its console shows WARN and above only - the
@@ -309,28 +309,28 @@
 			its own - and a mixed table is fine when the whole set is reviewed together, as here.
 		-->
 		<tb.fw.content>21.0.14</tb.fw.content>
-		<tb.fw.core>21.0.29</tb.fw.core>
+		<tb.fw.core>21.0.30</tb.fw.core>
 		<tb.fw.db>21.0.28</tb.fw.db>
 		<tb.fw.inout>21.0.25</tb.fw.inout>
-		<tb.fw.archive>21.0.23</tb.fw.archive>
-		<tb.fw.features>21.0.29</tb.fw.features>
+		<tb.fw.archive>21.0.30</tb.fw.archive>
+		<tb.fw.features>21.0.30</tb.fw.features>
 		<tb.fw.extra>21.0.23</tb.fw.extra>
-		<tb.fw.sangria>21.0.29</tb.fw.sangria>
+		<tb.fw.sangria>21.0.30</tb.fw.sangria>
 		<!-- opensearch+elemental promoted above pro/prox: elemental depends on opensearch-main, and
 		     pro/prox have no dep on elemental — so prox's de-fork elemental variant is buildable at prox-time -->
-		<tb.fw.opensearch>21.0.29</tb.fw.opensearch>
+		<tb.fw.opensearch>21.0.30</tb.fw.opensearch>
 		<!-- MUST equal tb.fw.pro whenever you cut a -Pelemental variant: tb-pro-cms:V-elemental hard-requires
 		     tb-elemental-mini-base-model:V (cms's elemental profile pins basemodel.version to the pro version).
 		     So bump elemental in lockstep with pro, and release the elemental base (mini-base-model + utilities)
 		     at that V BEFORE the tb-pro/tb-prox -Pelemental deploy. tb.fw.prox floats (it rides tb.fw.pro). -->
-		<tb.fw.elemental>21.0.29</tb.fw.elemental><!-- Temporary -->
+		<tb.fw.elemental>21.0.30</tb.fw.elemental><!-- Temporary -->
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-pro-cms,tb-pro-notification-center,tb-pro-feed -->
-		<tb.fw.pro>21.0.29</tb.fw.pro>
+		<tb.fw.pro>21.0.30</tb.fw.pro>
 		<!-- Temporary: mvn deploy -Pelemental -pl tb-prox-skin-gumby,tb-prox-skin-bootstrap -->
 		<tb.fw.prox>21.0.28</tb.fw.prox>
-		<tb.fw.proy>21.0.28</tb.fw.proy>
+		<tb.fw.proy>21.0.30</tb.fw.proy>
 		<tb.fw.elastic>21.0.28</tb.fw.elastic>
-		<tb.fw.ultra>21.0.29</tb.fw.ultra>
+		<tb.fw.ultra>21.0.30</tb.fw.ultra>
 
 		<!-- Core Utilities (override/extend from parent) -->
 		<tb.logback>1.6.8</tb.logback>
