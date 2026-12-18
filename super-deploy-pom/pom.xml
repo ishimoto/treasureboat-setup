@@ -122,6 +122,35 @@
 			Security, behaviour change: S2M v1 and v2 are removed from tb-proy-server-mobile (/s2m/v1 and /s2m/v2 named the
 			caller only by pid/tbid and their List read any entity). Every client is on v3; the old TBConnect and the old
 			TreasureBoat TV app were the last v1/v2 clients (proy).
+			Migrations, behaviour change: newIntBooleanColumn follows the intBoolean prototype and creates a boolean on
+			PostgreSQL (it always made an integer, so every save into such a column failed on Postgres) and an integer
+			elsewhere; the flag prototype gets its own newFlagColumn (an integer everywhere), and newFlagBooleanColumn
+			is removed (only the archived ponder frameworks called it) (core). The framework flag columns use
+			newFlagColumn, so their DDL is unchanged (features TBBaseModel0/TBAuditTrail0, elemental TBMiniBaseModel14,
+			archive TBAuditTrail0); TBBaseModel37 converts TBTesting.aIntBoolean from integer to boolean on PostgreSQL
+			(features).
+			Sangria booleans: one Display/Edit/Query set (uiMode checkbox, radio, text / checkbox, popup) replaces
+			booleanCheckbox + booleanText; the d2wTypes stay as they were. Fixed: a required booleanText showed Unset for
+			every value, and Query compared a charFlag with a Boolean. A charFlag attribute is no longer a boolean by its
+			prototype: a real T/F charFlag names d2wType booleanCheckbox in its own rule (sangria).
+			Sangria graphs (pie, bar, line, radar): one base class with script-safe chart data, and ApexCharts 4.7.0 (the
+			last MIT release) self-served from tb-core-skin-keen instead of the unversioned CDN; the Keen charts use the
+			same copy (core, sangria). The 5 display-only property components moved to PropertyComponents/Special, with
+			localized notInstalled/comingSoon texts and help pages (sangria).
+			Dates: a date d2wType wins over the DisplayDTS formatter of the created/lastModified/deleted rules, and
+			Display_date with a time formatter falls back to DisplayDate instead of throwing (sangria).
+			The TreasureBoat version (Rollbar code_version, footer) comes from the jar's pom.properties instead of a
+			hard-coded 21.0.0 (core). CSRF allowed.hosts: an entry with scheme, port or path is reduced to its host,
+			with a warning (core). /wr serves images (png, jpg, jpeg, gif, webp, ico) from a bundle's Resources too, for
+			help pages and dashboard samples; Properties, plists, markdown and svg stay refused (core).
+			TBWLocationMarker: a hover tooltip for markers and shapes (core). MarkDown dashboard tabs: the pane ids match
+			the TBKeenCard toolbar links (core). The validation message reads "Too bad", not "To bad" (core). The dead
+			TBJQ_TINYMCE_* property constants are removed (core).
+			TBRest: a skipped @TBRestDefaultRoute controller is a warning that names the class and the fix
+			(custom = true) (features). TBTesting: sample data and pages for the Sangria graphs and booleans (features,
+			sangria).
+			Security pins for transitive libraries in the version table: log4j 2.26.1, opentelemetry 1.68.0, httpclient
+			4.5.14, lz4 -> at.yawk.lz4 1.15.0 (super-deploy-pom).
 
 			21.0.29: core, features, sangria, opensearch, elemental, pro and ultra (tb-maven-plugin stays 21.0.27).
 			Security (penetration test R4780): the screen lock is enforced on the server (TBWScreenLock, core); CORS can allow a
